@@ -1,5 +1,5 @@
 {
-  "ultimaActualizacion": "2026-12-07T09:50:00-05:00",
+  "ultimaActualizacion": "2026-12-07T10:10:00-05:00",
   "proximaBusqueda": "2026-12-07T11:00:00-05:00",
   "oportunidades": [
     {
@@ -241,6 +241,96 @@
         "recomendacion": "POSTULAR - Oportunidad ideal"
       },
       "categoria": "postular"
+    },
+    {
+      "id": 9,
+      "proceso": "DIRECTA-DIRECTA-4-2026-MPS-OEC-1",
+      "descripcion": "Limpieza, Descolmatación y Construcción de Dique con Enrocado y Espigones - Margen Izquierda Río Lacramarca",
+      "entidad": "Municipalidad Provincial del Santa - Chimbote",
+      "monto": 398974,
+      "fechaLimite": "2026-12-20",
+      "fechaPublicacion": "2026-11-28",
+      "estado": "Convocado",
+      "tipoProceso": "Contratación Directa",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 72,
+      "prioridad": "alta",
+      "empresa": "INGDELCA",
+      "analisis": {
+        "experienciaRequerida": "S/ 160,000 en obras de defensa ribereña/enrocado",
+        "experienciaDisponible": "S/ 518,129 en enrocado (Huaura Power - por completar sustento)",
+        "cumpleExperiencia": true,
+        "brechaExperiencia": "Falta completar sustentos de pago de E11-E14",
+        "personalRequerido": ["Ing. Civil", "Operador maquinaria pesada", "Topógrafo"],
+        "equiposRequeridos": ["Excavadora", "Volquetes", "Rodillo compactador"],
+        "tiempoEjecucion": "45 días",
+        "garantias": "Fiel cumplimiento 10%",
+        "observaciones": "ESPECIALIDAD DIRECTA de INGDELCA. Experiencia con Huaura Power en enrocados. Urgente completar sustentos.",
+        "fortalezas": ["Experiencia en enrocados con Huaura Power", "Conocimiento de defensas ribereñas", "Monto accesible"],
+        "debilidades": ["Sustentos de pago pendientes", "Ubicación en Chimbote"],
+        "recomendacion": "POSTULAR - Completar sustentos de E11-E14 urgente"
+      },
+      "categoria": "postular"
+    },
+    {
+      "id": 10,
+      "proceso": "CP SER-SM-1-2026-MPP/CE-1",
+      "descripcion": "Limpieza, Descolmatación y Conformación de Dique con Material Propio en Quebradas y Ríos",
+      "entidad": "Municipalidad Provincial de Piura",
+      "monto": 285000,
+      "fechaLimite": "2026-12-15",
+      "fechaPublicacion": "2026-11-20",
+      "estado": "Convocado",
+      "tipoProceso": "Concurso Público",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 65,
+      "prioridad": "alta",
+      "empresa": "INGDELCA",
+      "analisis": {
+        "experienciaRequerida": "S/ 114,000 en descolmatación de cauces",
+        "experienciaDisponible": "S/ 73,543 en descolmatación (Huaura Power)",
+        "cumpleExperiencia": false,
+        "brechaExperiencia": "Falta S/ 40,457 - Puede sumarse experiencia de enrocado",
+        "personalRequerido": ["Ing. Civil/Hidráulico", "Operadores (2)", "Topógrafo"],
+        "equiposRequeridos": ["Retroexcavadora", "Volquetes", "Estación total"],
+        "tiempoEjecucion": "60 días",
+        "garantias": "Fiel cumplimiento 10%",
+        "observaciones": "Verificar si aceptan experiencia combinada enrocado + descolmatación. Oportunidad El Niño.",
+        "fortalezas": ["Experiencia en descolmatación", "Contexto de emergencia El Niño favorece"],
+        "debilidades": ["Brecha pequeña de experiencia", "Ubicación Piura"],
+        "recomendacion": "EVALUAR - Verificar TDR si acepta experiencia combinada"
+      },
+      "categoria": "evaluar"
+    },
+    {
+      "id": 11,
+      "proceso": "AS-SM-6-2023-MDEI-CS-1",
+      "descripcion": "Construcción de Defensa Ribereña en el Río El Ingenio - Sector Marquez, Nasca",
+      "entidad": "Municipalidad Distrital de El Ingenio - Ica",
+      "monto": 2728842,
+      "fechaLimite": "2026-12-22",
+      "fechaPublicacion": "2026-11-15",
+      "estado": "Convocado",
+      "tipoProceso": "Adjudicación Simplificada",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 35,
+      "prioridad": "media",
+      "empresa": "INGDELCA",
+      "analisis": {
+        "experienciaRequerida": "S/ 1,091,536 en obras de defensa ribereña",
+        "experienciaDisponible": "S/ 518,129 en enrocado (por completar)",
+        "cumpleExperiencia": false,
+        "brechaExperiencia": "Falta S/ 573,407 - Buscar consorcio",
+        "personalRequerido": ["Ing. Civil colegiado", "Residente de obra", "Topógrafo", "Operadores (4)"],
+        "equiposRequeridos": ["Excavadora 320", "Volquetes (3)", "Rodillo", "Cargador frontal"],
+        "tiempoEjecucion": "120 días",
+        "garantias": "Fiel cumplimiento 10%, Adelanto 20%",
+        "observaciones": "Obra grande. IMPORTANTE para ganar experiencia. Evaluar consorcio con empresa de Ica.",
+        "fortalezas": ["Experiencia en enrocados", "Oportunidad de crecimiento significativo"],
+        "debilidades": ["Brecha de experiencia importante", "Monto alto requiere más capacidad"],
+        "recomendacion": "FUTURO - Acumular experiencia o buscar consorcio estratégico"
+      },
+      "categoria": "futuro"
     }
   ],
   "historial": [
@@ -282,14 +372,20 @@
     }
   ],
   "estadisticas": {
-    "totalOportunidades": 8,
-    "altaPrioridad": 4,
+    "totalOportunidades": 11,
+    "altaPrioridad": 6,
     "mediaPrioridad": 3,
     "bajaPrioridad": 1,
-    "montoTotalPotencial": 25239577,
-    "postular": 4,
-    "evaluar": 3,
-    "futuro": 1,
-    "tasaExito": 0.33
+    "futuroCount": 2,
+    "montoTotalPotencial": 28652393,
+    "postular": 6,
+    "evaluar": 4,
+    "futuro": 2,
+    "tasaExito": 0.33,
+    "especialidades": {
+      "electromecánico": 5,
+      "obrasHidraulicas": 3,
+      "mantenimiento": 3
+    }
   }
 }
