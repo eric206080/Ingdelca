@@ -391,6 +391,9 @@
                 <button onclick="refreshData()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
                     🔄 Actualizar
                 </button>
+                <button onclick="buscarAhora()" style="background: #22c55e; border: none; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+                    🔍 Buscar en SEACE
+                </button>
             </div>
         </div>
     </header>
@@ -475,7 +478,7 @@
         <p>SEACE Monitor - Sistema de Monitoreo de Licitaciones</p>
         <p>INGDELCA Ingenieria & Consultoria SAC | IMECTEC Ingenieria & Proyectos SAC</p>
         <p style="margin-top: 0.5rem; font-size: 0.75rem;">
-            Alertas automaticas L-V 7:37 AM Lima | Proyecto OSCE
+            🔄 Búsqueda automática cada 2h (7, 9, 11, 13, 15, 17, 19) L-V Lima | Proyecto OSCE
         </p>
     </footer>
 
@@ -734,6 +737,24 @@
         // Función para refrescar manualmente
         function refreshData() {
             loadData();
+        }
+
+        // Función para buscar en SEACE ahora
+        function buscarAhora() {
+            const prompt = encodeURIComponent(`Busca AHORA en SEACE nuevas licitaciones de los últimos 3 días para INGDELCA e IMECTEC.
+
+Especialidades: mantenimiento electromecánico, bombas, sistemas hidráulicos, automatización, tableros eléctricos, riego.
+
+Entidades prioritarias: SEDAPAL, EPS, hospitales, municipalidades.
+
+Rango: S/ 5,000 - S/ 500,000
+
+IMPORTANTE: Guarda TODAS las oportunidades encontradas en la base de datos Notion (collection://42f8354e-1c78-818a-8f96-000b85672af8) para que aparezcan en la app web.
+
+Luego dame un resumen de lo encontrado.`);
+
+            // Abrir Claude con el prompt
+            window.open(`https://claude.ai/new?project=claude_proj_011CXaQfXKrq2SkMVRXp4DAD&q=${prompt}`, '_blank');
         }
     </script>
 </body>
