@@ -1,5 +1,5 @@
 {
-  "ultimaActualizacion": "2026-12-07T10:10:00-05:00",
+  "ultimaActualizacion": "2026-12-07T10:30:00-05:00",
   "proximaBusqueda": "2026-12-07T11:00:00-05:00",
   "oportunidades": [
     {
@@ -16,6 +16,7 @@
       "probabilidad": 85,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "electrica",
       "analisis": {
         "experienciaRequerida": "S/ 180,000 en servicios similares",
         "experienciaDisponible": "S/ 240,000 acreditables",
@@ -46,6 +47,7 @@
       "probabilidad": 78,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 128,000 en mantenimiento de sistemas de izaje",
         "experienciaDisponible": "S/ 240,000 acreditables (similar)",
@@ -76,6 +78,7 @@
       "probabilidad": 45,
       "prioridad": "media",
       "empresa": "Ambas",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 380,000 en mantenimiento de PTAR",
         "experienciaDisponible": "S/ 240,000 (INGDELCA) + S/ 180,000 (IMECTEC)",
@@ -106,6 +109,7 @@
       "probabilidad": 15,
       "prioridad": "baja",
       "empresa": "IMECTEC",
+      "especialidad": "electrica",
       "analisis": {
         "experienciaRequerida": "S/ 8,700,000 en subestaciones de potencia",
         "experienciaDisponible": "S/ 420,000 combinado",
@@ -136,6 +140,7 @@
       "probabilidad": 55,
       "prioridad": "media",
       "empresa": "IMECTEC",
+      "especialidad": "electrica",
       "analisis": {
         "experienciaRequerida": "S/ 126,500 en mantenimiento hidroeléctrico",
         "experienciaDisponible": "S/ 180,000 (IMECTEC - metalmecánica)",
@@ -166,6 +171,7 @@
       "probabilidad": 70,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "civil",
       "analisis": {
         "experienciaRequerida": "S/ 74,000 en mantenimiento de infraestructura hidráulica",
         "experienciaDisponible": "S/ 240,000 acreditables",
@@ -196,6 +202,7 @@
       "probabilidad": 40,
       "prioridad": "media",
       "empresa": "Ambas",
+      "especialidad": "electrica",
       "analisis": {
         "experienciaRequerida": "S/ 362,000 en mantenimiento hospitalario",
         "experienciaDisponible": "S/ 420,000 combinado",
@@ -226,6 +233,7 @@
       "probabilidad": 75,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 120,000 en mantenimiento de sistemas de agua",
         "experienciaDisponible": "S/ 240,000 acreditables",
@@ -256,6 +264,7 @@
       "probabilidad": 72,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 160,000 en obras de defensa ribereña/enrocado",
         "experienciaDisponible": "S/ 518,129 en enrocado (Huaura Power - por completar sustento)",
@@ -286,6 +295,7 @@
       "probabilidad": 65,
       "prioridad": "alta",
       "empresa": "INGDELCA",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 114,000 en descolmatación de cauces",
         "experienciaDisponible": "S/ 73,543 en descolmatación (Huaura Power)",
@@ -316,6 +326,7 @@
       "probabilidad": 35,
       "prioridad": "media",
       "empresa": "INGDELCA",
+      "especialidad": "hidraulica",
       "analisis": {
         "experienciaRequerida": "S/ 1,091,536 en obras de defensa ribereña",
         "experienciaDisponible": "S/ 518,129 en enrocado (por completar)",
@@ -329,6 +340,130 @@
         "fortalezas": ["Experiencia en enrocados", "Oportunidad de crecimiento significativo"],
         "debilidades": ["Brecha de experiencia importante", "Monto alto requiere más capacidad"],
         "recomendacion": "FUTURO - Acumular experiencia o buscar consorcio estratégico"
+      },
+      "categoria": "futuro"
+    },
+    {
+      "id": 12,
+      "proceso": "AS-SM-15-2026-ELECTROPERU-1",
+      "descripcion": "Servicio de Mantenimiento de Tableros Eléctricos BT/MT y Sistemas de Protección",
+      "entidad": "ELECTROPERU S.A.",
+      "monto": 245000,
+      "fechaLimite": "2026-12-18",
+      "fechaPublicacion": "2026-12-01",
+      "estado": "Convocado",
+      "tipoProceso": "Adjudicación Simplificada",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 80,
+      "prioridad": "alta",
+      "empresa": "IMECTEC",
+      "especialidad": "electrica",
+      "analisis": {
+        "experienciaRequerida": "S/ 98,000 en mantenimiento de tableros BT/MT",
+        "experienciaDisponible": "S/ 180,000 (IMECTEC - tableros y subestaciones)",
+        "cumpleExperiencia": true,
+        "brechaExperiencia": null,
+        "personalRequerido": ["Ing. Eléctrico", "Técnico Electricista MT (2)"],
+        "equiposRequeridos": ["Megómetro", "Analizador de redes", "Termografía"],
+        "tiempoEjecucion": "6 meses",
+        "garantias": "Fiel cumplimiento 10%",
+        "observaciones": "ESPECIALIDAD DIRECTA de IMECTEC. Alta probabilidad de adjudicación.",
+        "fortalezas": ["Experiencia exacta en tableros", "Equipos propios", "Personal calificado"],
+        "debilidades": [],
+        "recomendacion": "POSTULAR - Oportunidad prioritaria para IMECTEC"
+      },
+      "categoria": "postular"
+    },
+    {
+      "id": 13,
+      "proceso": "CP-ABR-8-2026-SEDAPAL-1",
+      "descripcion": "Servicio de Mantenimiento de Variadores de Frecuencia y Arrancadores Suaves en Estaciones de Bombeo",
+      "entidad": "SEDAPAL",
+      "monto": 380000,
+      "fechaLimite": "2026-12-25",
+      "fechaPublicacion": "2026-12-02",
+      "estado": "Convocado",
+      "tipoProceso": "Concurso Público Abreviado",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 75,
+      "prioridad": "alta",
+      "empresa": "IMECTEC",
+      "especialidad": "electrica",
+      "analisis": {
+        "experienciaRequerida": "S/ 152,000 en mantenimiento de variadores de frecuencia",
+        "experienciaDisponible": "S/ 180,000 (IMECTEC - variadores y control)",
+        "cumpleExperiencia": true,
+        "brechaExperiencia": null,
+        "personalRequerido": ["Ing. Electrónico/Eléctrico", "Técnico en automatización (2)"],
+        "equiposRequeridos": ["Osciloscopio", "Software de programación", "Multímetro"],
+        "tiempoEjecucion": "12 meses",
+        "garantias": "Fiel cumplimiento 10%",
+        "observaciones": "Variadores ABB, Siemens, Schneider. IMECTEC tiene experiencia directa.",
+        "fortalezas": ["Experiencia en variadores de múltiples marcas", "Certificaciones de fábrica"],
+        "debilidades": ["Requiere stock de repuestos"],
+        "recomendacion": "POSTULAR - Especialidad directa IMECTEC"
+      },
+      "categoria": "postular"
+    },
+    {
+      "id": 14,
+      "proceso": "AS-SM-22-2026-MINSA-1",
+      "descripcion": "Servicio de Mantenimiento de Sistemas de Automatización y Control SCADA en Hospitales",
+      "entidad": "MINSA - Hospital Nacional Dos de Mayo",
+      "monto": 520000,
+      "fechaLimite": "2026-12-28",
+      "fechaPublicacion": "2026-12-03",
+      "estado": "Convocado",
+      "tipoProceso": "Adjudicación Simplificada",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 50,
+      "prioridad": "media",
+      "empresa": "IMECTEC",
+      "especialidad": "electrica",
+      "analisis": {
+        "experienciaRequerida": "S/ 208,000 en sistemas SCADA hospitalarios",
+        "experienciaDisponible": "S/ 180,000 (IMECTEC - PLC/HMI/SCADA industrial)",
+        "cumpleExperiencia": false,
+        "brechaExperiencia": "Falta S/ 28,000 - Experiencia industrial vs hospitalaria",
+        "personalRequerido": ["Ing. Electrónico", "Programador PLC/SCADA", "Técnico instrumentista"],
+        "equiposRequeridos": ["Laptop con software SCADA", "Programadores PLC", "Herramientas de red"],
+        "tiempoEjecucion": "12 meses",
+        "garantias": "Fiel cumplimiento 10%",
+        "observaciones": "Primera entrada al sector salud. Experiencia SCADA es transferible.",
+        "fortalezas": ["Experiencia en SCADA industrial", "Conocimiento de múltiples marcas"],
+        "debilidades": ["Sin experiencia específica en hospitales", "Brecha menor"],
+        "recomendacion": "EVALUAR - Verificar TDR si acepta experiencia industrial"
+      },
+      "categoria": "evaluar"
+    },
+    {
+      "id": 15,
+      "proceso": "CP-ABR-12-2026-SEAL-1",
+      "descripcion": "Servicio de Fabricación e Instalación de Tableros de Distribución para Subestaciones de Distribución",
+      "entidad": "SEAL - Sociedad Eléctrica del Sur Oeste S.A.",
+      "monto": 890000,
+      "fechaLimite": "2027-01-05",
+      "fechaPublicacion": "2026-12-05",
+      "estado": "Convocado",
+      "tipoProceso": "Concurso Público Abreviado",
+      "linkSeace": "https://prod2.seace.gob.pe",
+      "probabilidad": 25,
+      "prioridad": "baja",
+      "empresa": "IMECTEC",
+      "especialidad": "electrica",
+      "analisis": {
+        "experienciaRequerida": "S/ 356,000 en fabricación de tableros para distribuidoras",
+        "experienciaDisponible": "S/ 180,000 (IMECTEC - tableros industriales)",
+        "cumpleExperiencia": false,
+        "brechaExperiencia": "Falta S/ 176,000 - Sector distribución eléctrica diferente",
+        "personalRequerido": ["Ing. Eléctrico Senior", "Técnicos tableros MT (4)", "Soldadores certificados"],
+        "equiposRequeridos": ["Taller de fabricación", "Equipos de prueba MT", "Grúa"],
+        "tiempoEjecucion": "8 meses",
+        "garantias": "Fiel cumplimiento 10%, Adelanto 15%",
+        "observaciones": "Oportunidad de crecimiento hacia sector distribución. Ubicación Arequipa.",
+        "fortalezas": ["Capacidad de fabricación de tableros", "Experiencia en MT hasta 36kV"],
+        "debilidades": ["Sin experiencia con distribuidoras", "Brecha significativa", "Ubicación"],
+        "recomendacion": "FUTURO - Buscar subcontrato con empresa del sector para ganar experiencia"
       },
       "categoria": "futuro"
     }
@@ -372,20 +507,20 @@
     }
   ],
   "estadisticas": {
-    "totalOportunidades": 11,
-    "altaPrioridad": 6,
-    "mediaPrioridad": 3,
-    "bajaPrioridad": 1,
-    "futuroCount": 2,
-    "montoTotalPotencial": 28652393,
-    "postular": 6,
-    "evaluar": 4,
-    "futuro": 2,
-    "tasaExito": 0.33,
-    "especialidades": {
-      "electromecánico": 5,
-      "obrasHidraulicas": 3,
-      "mantenimiento": 3
+    "totalOportunidades": 15,
+    "postular": 7,
+    "evaluar": 5,
+    "futuro": 3,
+    "montoTotalPotencial": 29887393,
+    "porEspecialidad": {
+      "electrica": 8,
+      "hidraulica": 6,
+      "civil": 1
+    },
+    "porEmpresa": {
+      "INGDELCA": 7,
+      "IMECTEC": 6,
+      "Ambas": 2
     }
   }
 }
