@@ -384,10 +384,13 @@
 <body>
     <header class="header">
         <div class="header-content">
-            <h1>SEACE Monitor</h1>
+            <h1>🎯 SEACE Monitor</h1>
             <div class="header-info">
                 <span>INGDELCA & IMECTEC</span>
                 <span id="lastUpdate">Actualizado: Cargando...</span>
+                <button onclick="refreshData()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
+                    🔄 Actualizar
+                </button>
             </div>
         </div>
     </header>
@@ -477,59 +480,139 @@
     </footer>
 
     <script>
-        // Sample data - In production this would come from Notion API or a backend
-        const opportunities = [
-            {
-                id: "SEACE-1",
-                proceso: "DIRECTA-4 2026-INCN-5-1",
-                entidad: "INSTITUTO NACIONAL DE CIENCIAS NEUROLOGICAS - INCN",
-                descripcion: "SERVICIO DE MANTENIMIENTO CORRECTIVO DEL TOMOGRAFO COMPUTARIZADO DE 160 CORTES",
-                monto: 85000,
-                fechaLimite: "2026-12-15",
-                prioridad: "alta",
-                empresa: "INGDELCA",
-                matchExperiencia: "match",
-                grupoExperiencia: "B - Muy Similar"
-            },
-            {
-                id: "SEACE-2",
-                proceso: "COMPRE-1 CD-MDCA-1",
-                entidad: "MUNICIPALIDAD DISTRITAL CERRO AZUL",
-                descripcion: "SERVICIO DE MANTENIMIENTO CORRECTIVO DEL COMPLEJO JOSE QUINONES",
-                monto: 42000,
-                fechaLimite: "2026-12-18",
-                prioridad: "media",
-                empresa: "IMECTEC",
-                matchExperiencia: "similar",
-                grupoExperiencia: "C - Similar"
-            },
-            {
-                id: "SEACE-3",
-                proceso: "AS-45-2026-SEDAPAL",
-                entidad: "SEDAPAL - SERVICIO DE AGUA POTABLE Y ALCANTARILLADO",
-                descripcion: "MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE EQUIPOS ELECTROMECANICOS EN PLANTAS",
-                monto: 450000,
-                fechaLimite: "2026-12-25",
-                prioridad: "alta",
-                empresa: "INGDELCA",
-                matchExperiencia: "match",
-                grupoExperiencia: "A - Exacto"
-            },
-            {
-                id: "SEACE-4",
-                proceso: "CP-12-2026-HN2M",
-                entidad: "HOSPITAL NACIONAL DOS DE MAYO",
-                descripcion: "SERVICIO DE MANTENIMIENTO DE INSTALACIONES ELECTRICAS Y TABLEROS",
-                monto: 78000,
-                fechaLimite: "2026-12-28",
-                prioridad: "media",
-                empresa: "IMECTEC",
-                matchExperiencia: "match",
-                grupoExperiencia: "A - Exacto"
-            }
-        ];
+        // ============================================
+        // CONFIGURACIÓN - ACTUALIZA ESTA URL
+        // ============================================
+        // Después de crear tu Worker en Cloudflare, actualiza esta URL:
+        const WORKER_URL = 'https://seace-monitor-api.TU-USUARIO.workers.dev';
+        // Ejemplo: 'https://seace-monitor-api.eric206080.workers.dev'
+        // ============================================
 
-        let filteredData = [...opportunities];
+        let opportunities = [];
+        let filteredData = [];
+        let isLoading = true;
+        let hasError = false;
+
+        // Cargar datos del API
+        async function loadData() {
+            isLoading = true;
+            hasError = false;
+            updateLoadingState();
+
+            try {
+                const response = await fetch(`${WORKER_URL}/api/oportunidades`);
+                if (!response.ok) throw new Error('Error al cargar datos');
+
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    opportunities = result.data.map(item => ({
+                        id: item.id,
+                        proceso: item.proceso,
+                        entidad: item.entidad,
+                        descripcion: item.descripcion,
+                        monto: item.monto || 0,
+                        fechaLimite: item.fechaLimite,
+                        prioridad: mapPrioridad(item.prioridad),
+                        empresa: item.empresa?.replace('INGDELCA', 'INGDELCA').replace('IMECTEC', 'IMECTEC') || 'INGDELCA',
+                        matchExperiencia: mapMatch(item.matchExperiencia),
+                        grupoExperiencia: item.grupoExperiencia || 'Sin clasificar',
+                        linkSeace: item.linkSeace,
+                        notionUrl: item.notionUrl,
+                        probabilidad: item.probabilidad,
+                        gapExperiencia: item.gapExperiencia,
+                        proximoPaso: item.proximoPaso
+                    }));
+
+                    filteredData = [...opportunities];
+                    document.getElementById('lastUpdate').textContent =
+                        'Actualizado: ' + new Date(result.lastUpdated).toLocaleString('es-PE');
+                }
+
+                isLoading = false;
+                renderCards(filteredData);
+
+            } catch (error) {
+                console.error('Error:', error);
+                isLoading = false;
+                hasError = true;
+
+                // Mostrar mensaje de configuración si el Worker no está configurado
+                if (WORKER_URL.includes('TU-USUARIO')) {
+                    showSetupMessage();
+                } else {
+                    showErrorMessage(error.message);
+                }
+            }
+        }
+
+        function mapPrioridad(p) {
+            if (!p) return 'media';
+            if (p.includes('Alta')) return 'alta';
+            if (p.includes('Baja')) return 'baja';
+            return 'media';
+        }
+
+        function mapMatch(m) {
+            if (!m) return 'evaluar';
+            if (m.includes('Directo')) return 'match';
+            if (m.includes('Similar')) return 'similar';
+            return 'evaluar';
+        }
+
+        function updateLoadingState() {
+            const grid = document.getElementById('opportunitiesGrid');
+            if (isLoading) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
+                        <h3>Cargando oportunidades...</h3>
+                        <p>Conectando con Notion</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showSetupMessage() {
+            const grid = document.getElementById('opportunitiesGrid');
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1; background: #fef3c7; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">⚙️</div>
+                    <h3>Configuración Pendiente</h3>
+                    <p style="margin-bottom: 1rem;">Para ver datos en tiempo real, configura el Cloudflare Worker:</p>
+                    <ol style="text-align: left; max-width: 400px; margin: 0 auto; line-height: 2;">
+                        <li>Sigue la guía <strong>SETUP-CLOUDFLARE.md</strong></li>
+                        <li>Actualiza la URL del Worker en este archivo</li>
+                        <li>Recarga la página</li>
+                    </ol>
+                    <p style="margin-top: 1rem;">Mientras tanto, puedes ver los datos directamente en:</p>
+                    <a href="https://app.notion.com/p/42f8354e1c7881bc9a3eebfd1622d636"
+                       target="_blank"
+                       class="btn btn-primary"
+                       style="margin-top: 0.5rem; display: inline-block;">
+                        Abrir en Notion
+                    </a>
+                </div>
+            `;
+            document.getElementById('totalCount').textContent = '-';
+            document.getElementById('altaCount').textContent = '-';
+            document.getElementById('vencerCount').textContent = '-';
+            document.getElementById('totalMonto').textContent = '-';
+        }
+
+        function showErrorMessage(msg) {
+            const grid = document.getElementById('opportunitiesGrid');
+            grid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1; background: #fee2e2; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">❌</div>
+                    <h3>Error de conexión</h3>
+                    <p>${msg}</p>
+                    <button onclick="loadData()" class="btn btn-primary" style="margin-top: 1rem;">
+                        Reintentar
+                    </button>
+                </div>
+            `;
+        }
 
         function formatMonto(monto) {
             if (monto >= 1000000) {
@@ -565,8 +648,10 @@
             }
 
             grid.innerHTML = data.map(item => {
-                const days = getDaysRemaining(item.fechaLimite);
-                const isUrgent = days <= 7;
+                const days = item.fechaLimite ? getDaysRemaining(item.fechaLimite) : null;
+                const isUrgent = days !== null && days <= 7;
+                const notionLink = item.notionUrl || 'https://app.notion.com/p/42f8354e1c7881bc9a3eebfd1622d636';
+                const seaceLink = item.linkSeace || 'https://prod2.seace.gob.pe';
 
                 return `
                     <div class="opportunity-card ${item.prioridad}">
@@ -574,8 +659,8 @@
                             <span class="badge badge-${item.prioridad}">${item.prioridad.toUpperCase()}</span>
                             <span class="badge badge-${item.empresa.toLowerCase()}">${item.empresa}</span>
                         </div>
-                        <div class="card-title">${item.descripcion}</div>
-                        <div class="card-entidad">${item.entidad}</div>
+                        <div class="card-title">${item.descripcion || item.proceso}</div>
+                        <div class="card-entidad">${item.entidad || 'Sin entidad'}</div>
                         <div class="card-details">
                             <div class="detail-item">
                                 <span class="detail-label">Monto Ref.</span>
@@ -583,17 +668,19 @@
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Fecha Limite</span>
-                                <span class="detail-value ${isUrgent ? 'urgent' : ''}">${formatDate(item.fechaLimite)} (${days}d)</span>
+                                <span class="detail-value ${isUrgent ? 'urgent' : ''}">${days !== null ? formatDate(item.fechaLimite) + ' (' + days + 'd)' : 'Sin fecha'}</span>
                             </div>
                         </div>
                         <div style="margin-bottom: 0.75rem;">
                             <span class="experience-tag ${item.matchExperiencia}">${item.grupoExperiencia}</span>
+                            ${item.probabilidad ? '<span class="experience-tag" style="margin-left: 0.5rem;">' + item.probabilidad + '</span>' : ''}
                         </div>
+                        ${item.proximoPaso ? '<div style="font-size: 0.8rem; color: var(--primary); margin-bottom: 0.75rem;"><strong>➡️ ' + item.proximoPaso + '</strong></div>' : ''}
                         <div class="card-actions">
-                            <a href="https://app.notion.com/p/42f8354e1c7881bc9a3eebfd1622d636" target="_blank" class="btn btn-primary">
+                            <a href="${notionLink}" target="_blank" class="btn btn-primary">
                                 Ver en Notion
                             </a>
-                            <a href="https://prod2.seace.gob.pe" target="_blank" class="btn btn-outline">
+                            <a href="${seaceLink}" target="_blank" class="btn btn-outline">
                                 SEACE
                             </a>
                         </div>
@@ -632,16 +719,22 @@
 
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('lastUpdate').textContent =
-                'Actualizado: ' + new Date().toLocaleString('es-PE');
-
-            renderCards(opportunities);
+            // Cargar datos del API
+            loadData();
 
             // Filter buttons
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
             });
+
+            // Auto-refresh cada 5 minutos
+            setInterval(loadData, 5 * 60 * 1000);
         });
+
+        // Función para refrescar manualmente
+        function refreshData() {
+            loadData();
+        }
     </script>
 </body>
 </html>
