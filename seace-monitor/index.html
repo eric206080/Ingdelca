@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEACE Monitor - INGDELCA & IMECTEC</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0891b2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            opacity: 0.9;
+            flex-wrap: wrap;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .stat-card.success { border-left-color: var(--success); }
+        .stat-card.warning { border-left-color: var(--warning); }
+        .stat-card.danger { border-left-color: var(--danger); }
+        .stat-card.info { border-left-color: var(--info); }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-card.success .stat-value { color: var(--success); }
+        .stat-card.warning .stat-value { color: var(--warning); }
+        .stat-card.danger .stat-value { color: var(--danger); }
+        .stat-card.info .stat-value { color: var(--info); }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #f8fafc;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .opportunity-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opportunity-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .opportunity-card.alta {
+            border-left: 4px solid var(--danger);
+        }
+
+        .opportunity-card.media {
+            border-left: 4px solid var(--warning);
+        }
+
+        .opportunity-card.baja {
+            border-left: 4px solid var(--success);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-alta { background: #fef2f2; color: var(--danger); }
+        .badge-media { background: #fffbeb; color: var(--warning); }
+        .badge-baja { background: #f0fdf4; color: var(--success); }
+
+        .badge-ingdelca { background: #dbeafe; color: #1d4ed8; }
+        .badge-imectec { background: #dcfce7; color: #16a34a; }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .card-entidad {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .detail-value.amount {
+            color: var(--primary);
+        }
+
+        .detail-value.urgent {
+            color: var(--danger);
+        }
+
+        .experience-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: #f1f5f9;
+        }
+
+        .experience-tag.match { background: #dcfce7; color: #166534; }
+        .experience-tag.similar { background: #fef3c7; color: #92400e; }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a8a;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .links-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .link-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .link-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .link-icon {
+            font-size: 2rem;
+        }
+
+        .link-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .link-info p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.25rem; }
+            .header-info { gap: 1rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .cards-grid { grid-template-columns: 1fr; }
+            .card-details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>SEACE Monitor</h1>
+            <div class="header-info">
+                <span>INGDELCA & IMECTEC</span>
+                <span id="lastUpdate">Actualizado: Cargando...</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card info">
+                <div class="stat-value" id="totalCount">-</div>
+                <div class="stat-label">Oportunidades Activas</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value" id="altaCount">-</div>
+                <div class="stat-label">Alta Prioridad</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-value" id="vencerCount">-</div>
+                <div class="stat-label">Por Vencer (7 dias)</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-value" id="totalMonto">-</div>
+                <div class="stat-label">Monto Total Potencial</div>
+            </div>
+        </div>
+
+        <!-- Opportunities Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Oportunidades de Licitacion</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="alta">Alta</button>
+                    <button class="filter-btn" data-filter="media">Media</button>
+                    <button class="filter-btn" data-filter="ingdelca">INGDELCA</button>
+                    <button class="filter-btn" data-filter="imectec">IMECTEC</button>
+                </div>
+            </div>
+            <div class="cards-grid" id="opportunitiesGrid">
+                <!-- Cards loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Accesos Rapidos</h2>
+            </div>
+            <div class="links-section">
+                <a href="https://app.notion.com/p/42f8354e1c7881bc9a3eebfd1622d636" target="_blank" class="link-card">
+                    <div class="link-icon">📋</div>
+                    <div class="link-info">
+                        <h3>Notion - Oportunidades</h3>
+                        <p>Base de datos editable</p>
+                    </div>
+                </a>
+                <a href="https://app.notion.com/p/42f8354e1c7881f496abd9b70b851f02" target="_blank" class="link-card">
+                    <div class="link-icon">📊</div>
+                    <div class="link-info">
+                        <h3>Notion - Historial</h3>
+                        <p>Postulaciones y resultados</p>
+                    </div>
+                </a>
+                <a href="https://prod2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml" target="_blank" class="link-card">
+                    <div class="link-icon">🔍</div>
+                    <div class="link-info">
+                        <h3>SEACE - Buscador</h3>
+                        <p>Portal oficial de licitaciones</p>
+                    </div>
+                </a>
+                <a href="https://claude.ai" target="_blank" class="link-card">
+                    <div class="link-icon">🤖</div>
+                    <div class="link-info">
+                        <h3>Claude AI - Proyecto OSCE</h3>
+                        <p>Asistente de licitaciones</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>SEACE Monitor - Sistema de Monitoreo de Licitaciones</p>
+        <p>INGDELCA Ingenieria & Consultoria SAC | IMECTEC Ingenieria & Proyectos SAC</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">
+            Alertas automaticas L-V 7:37 AM Lima | Proyecto OSCE
+        </p>
+    </footer>
+
+    <script>
+        // Sample data - In production this would come from Notion API or a backend
+        const opportunities = [
+            {
+                id: "SEACE-1",
+                proceso: "DIRECTA-4 2026-INCN-5-1",
+                entidad: "INSTITUTO NACIONAL DE CIENCIAS NEUROLOGICAS - INCN",
+                descripcion: "SERVICIO DE MANTENIMIENTO CORRECTIVO DEL TOMOGRAFO COMPUTARIZADO DE 160 CORTES",
+                monto: 85000,
+                fechaLimite: "2026-12-15",
+                prioridad: "alta",
+                empresa: "INGDELCA",
+                matchExperiencia: "match",
+                grupoExperiencia: "B - Muy Similar"
+            },
+            {
+                id: "SEACE-2",
+                proceso: "COMPRE-1 CD-MDCA-1",
+                entidad: "MUNICIPALIDAD DISTRITAL CERRO AZUL",
+                descripcion: "SERVICIO DE MANTENIMIENTO CORRECTIVO DEL COMPLEJO JOSE QUINONES",
+                monto: 42000,
+                fechaLimite: "2026-12-18",
+                prioridad: "media",
+                empresa: "IMECTEC",
+                matchExperiencia: "similar",
+                grupoExperiencia: "C - Similar"
+            },
+            {
+                id: "SEACE-3",
+                proceso: "AS-45-2026-SEDAPAL",
+                entidad: "SEDAPAL - SERVICIO DE AGUA POTABLE Y ALCANTARILLADO",
+                descripcion: "MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE EQUIPOS ELECTROMECANICOS EN PLANTAS",
+                monto: 450000,
+                fechaLimite: "2026-12-25",
+                prioridad: "alta",
+                empresa: "INGDELCA",
+                matchExperiencia: "match",
+                grupoExperiencia: "A - Exacto"
+            },
+            {
+                id: "SEACE-4",
+                proceso: "CP-12-2026-HN2M",
+                entidad: "HOSPITAL NACIONAL DOS DE MAYO",
+                descripcion: "SERVICIO DE MANTENIMIENTO DE INSTALACIONES ELECTRICAS Y TABLEROS",
+                monto: 78000,
+                fechaLimite: "2026-12-28",
+                prioridad: "media",
+                empresa: "IMECTEC",
+                matchExperiencia: "match",
+                grupoExperiencia: "A - Exacto"
+            }
+        ];
+
+        let filteredData = [...opportunities];
+
+        function formatMonto(monto) {
+            if (monto >= 1000000) {
+                return 'S/ ' + (monto / 1000000).toFixed(1) + 'M';
+            }
+            return 'S/ ' + monto.toLocaleString('es-PE');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { day: '2-digit', month: 'short' };
+            return date.toLocaleDateString('es-PE', options);
+        }
+
+        function getDaysRemaining(dateStr) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const deadline = new Date(dateStr);
+            return Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+        }
+
+        function renderCards(data) {
+            const grid = document.getElementById('opportunitiesGrid');
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <h3>No hay oportunidades</h3>
+                        <p>No se encontraron oportunidades con los filtros seleccionados</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = data.map(item => {
+                const days = getDaysRemaining(item.fechaLimite);
+                const isUrgent = days <= 7;
+
+                return `
+                    <div class="opportunity-card ${item.prioridad}">
+                        <div class="card-header">
+                            <span class="badge badge-${item.prioridad}">${item.prioridad.toUpperCase()}</span>
+                            <span class="badge badge-${item.empresa.toLowerCase()}">${item.empresa}</span>
+                        </div>
+                        <div class="card-title">${item.descripcion}</div>
+                        <div class="card-entidad">${item.entidad}</div>
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Monto Ref.</span>
+                                <span class="detail-value amount">${formatMonto(item.monto)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Fecha Limite</span>
+                                <span class="detail-value ${isUrgent ? 'urgent' : ''}">${formatDate(item.fechaLimite)} (${days}d)</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="experience-tag ${item.matchExperiencia}">${item.grupoExperiencia}</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://app.notion.com/p/42f8354e1c7881bc9a3eebfd1622d636" target="_blank" class="btn btn-primary">
+                                Ver en Notion
+                            </a>
+                            <a href="https://prod2.seace.gob.pe" target="_blank" class="btn btn-outline">
+                                SEACE
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateStats(data);
+        }
+
+        function updateStats(data) {
+            document.getElementById('totalCount').textContent = data.length;
+            document.getElementById('altaCount').textContent = data.filter(d => d.prioridad === 'alta').length;
+            document.getElementById('vencerCount').textContent = data.filter(d => getDaysRemaining(d.fechaLimite) <= 7).length;
+
+            const total = data.reduce((sum, d) => sum + d.monto, 0);
+            document.getElementById('totalMonto').textContent = formatMonto(total);
+        }
+
+        function applyFilter(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === filter) btn.classList.add('active');
+            });
+
+            if (filter === 'all') {
+                filteredData = [...opportunities];
+            } else if (filter === 'alta' || filter === 'media') {
+                filteredData = opportunities.filter(o => o.prioridad === filter);
+            } else if (filter === 'ingdelca' || filter === 'imectec') {
+                filteredData = opportunities.filter(o => o.empresa.toLowerCase() === filter);
+            }
+
+            renderCards(filteredData);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('lastUpdate').textContent =
+                'Actualizado: ' + new Date().toLocaleString('es-PE');
+
+            renderCards(opportunities);
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+            });
+        });
+    </script>
+</body>
+</html>
